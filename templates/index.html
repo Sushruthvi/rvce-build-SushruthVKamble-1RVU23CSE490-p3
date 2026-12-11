@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Late Delivery Report</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; color: #111; background: #fff; }
+    table { border-collapse: collapse; margin-bottom: 24px; }
+    th, td { border: 1px solid #333; padding: 6px 10px; text-align: left; color: #111; background: #fff; }
+    th { background: #eee; }
+  </style>
+</head>
+<body>
+  <h1>Late Delivery Report</h1>
+  <p>Report date: {{ report_date }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Hub</th>
+        <th>Shipments Due</th>
+        <th>Delivered On Time</th>
+        <th>Breached</th>
+        <th>Breach %</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for hub in hubs %}
+      <tr>
+        <td>{{ hub.hub }}</td>
+        <td>{{ hub.shipments_due }}</td>
+        <td>{{ hub.delivered_on_time }}</td>
+        <td>{{ hub.breached }}</td>
+        <td>{{ "%.1f"|format(hub.breach_pct) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Excluded shipments</h2>
+  {% if excluded %}
+  <ul>
+    {% for row in excluded %}
+    <li>{{ row.shipment_id }} ({{ row.hub }}): {{ row.reason }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>None</p>
+  {% endif %}
+</body>
+</html>
